@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Call | The Stacey Rechler Team (Preview)</title>
+<meta name="description" content="Book a call with Stacey Rechler of The Stacey Rechler Team at Douglas Elliman Real Estate. Westchester, Greenwich, and New York City.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1430;
+    --navy-deep:#070f28;
+    --ink:#1c2233;
+    --muted:#5b6172;
+    --paper:#ffffff;
+    --cream:#f7f4ef;
+    --bronze:#b08d57;
+    --line:#e4ded2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Jost",-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);background:var(--cream);
+    font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.lede{text-wrap:balance}
+  p{text-wrap:pretty}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--bronze);font-weight:500}
+
+  .topbar{background:var(--navy-deep);color:#cfd6ea;font-size:12.5px;letter-spacing:.14em}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px}
+  .topbar a:hover{color:#fff}
+  .topbar .sep{margin:0 12px;opacity:.45}
+  .socials{display:flex;gap:18px;align-items:center}
+  .socials svg{width:15px;height:15px;fill:#cfd6ea;display:block}
+  .socials a:hover svg{fill:#fff}
+
+  .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:86px}
+  .brand .name{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;color:var(--navy);line-height:1.05}
+  .brand .sub{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .nav-links{display:flex;align-items:center;gap:38px}
+  .nav-links a{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);font-weight:500}
+  .nav-links a:hover{color:var(--bronze)}
+  .btn-connect{border:1px solid var(--navy);border-radius:999px;padding:11px 26px !important;transition:background .25s,color .25s}
+  .btn-connect:hover{background:var(--navy);color:#fff !important}
+
+  main{padding:84px 0 110px}
+  .book-grid{display:grid;grid-template-columns:420px 1fr;gap:72px;align-items:start}
+
+  .intro .portrait{position:relative;margin-bottom:40px}
+  .intro .portrait img{width:100%;height:480px;object-fit:cover;object-position:top}
+  .intro .portrait::after{content:"";position:absolute;inset:0;border:1px solid var(--bronze);transform:translate(16px,16px);pointer-events:none}
+  .intro h1{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-size:clamp(40px,4.4vw,54px);font-weight:500;color:var(--navy);
+    line-height:1.12;margin:16px 0 20px;
+  }
+  .intro h1 em{font-style:italic}
+  .intro p{color:var(--muted);font-size:17.5px}
+  .intro p + p{margin-top:16px}
+  .intro .contact{margin-top:30px;font-size:15.5px;color:var(--muted);line-height:2}
+  .intro .contact a{color:var(--navy);border-bottom:1px solid var(--bronze)}
+
+  .card{background:#fff;border:1px solid var(--line);padding:52px 52px 48px;box-shadow:0 24px 60px rgba(10,20,48,.07)}
+  .step{margin-bottom:40px}
+  .step:last-of-type{margin-bottom:0}
+  .step-label{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .step-label .n{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;color:var(--bronze);line-height:1}
+  .step-label h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:600;color:var(--navy)}
+  .step-label .hint{font-size:13.5px;color:var(--muted)}
+
+  .topics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .topic{
+    border:1px solid var(--line);background:#fff;padding:18px 20px;cursor:pointer;
+    font-family:inherit;text-align:left;transition:border-color .2s,background .2s;
+  }
+  .topic:hover{border-color:var(--bronze)}
+  .topic .t{font-size:16px;font-weight:500;color:var(--navy);display:block;line-height:1.35}
+  .topic .d{font-size:13.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.45}
+  .topic.sel{border-color:var(--navy);background:var(--cream);box-shadow:inset 0 0 0 1px var(--navy)}
+
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+  .day{
+    border:1px solid var(--line);background:#fff;padding:14px 4px 12px;cursor:pointer;
+    font-family:inherit;text-align:center;transition:border-color .2s,background .2s;
+  }
+  .day:hover{border-color:var(--bronze)}
+  .day .wd{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block}
+  .day .dn{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:600;color:var(--navy);display:block;line-height:1.15}
+  .day .mo{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block}
+  .day.sel{border-color:var(--navy);background:var(--navy)}
+  .day.sel .wd,.day.sel .mo{color:#aeb7d4}
+  .day.sel .dn{color:#fff}
+
+  .times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .time{
+    border:1px solid var(--line);background:#fff;padding:13px 4px;cursor:pointer;
+    font-family:inherit;font-size:15px;color:var(--ink);text-align:center;
+    transition:border-color .2s,background .2s;
+  }
+  .time:hover{border-color:var(--bronze)}
+  .time.sel{border-color:var(--navy);background:var(--navy);color:#fff}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+  .field input,.field textarea{
+    font-family:inherit;font-size:16px;color:var(--ink);
+    border:1px solid var(--line);background:#fff;padding:14px 16px;
+    outline:none;transition:border-color .2s;border-radius:0;
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--bronze)}
+  .field textarea{resize:vertical;min-height:96px}
+  .field .err{display:none;font-size:13px;color:#b3261e}
+  .field.bad input{border-color:#b3261e}
+  .field.bad .err{display:block}
+
+  .summary{
+    display:none;background:var(--cream);border:1px solid var(--line);
+    padding:20px 24px;margin-bottom:28px;font-size:16px;color:var(--navy);
+  }
+  .summary.show{display:block}
+  .summary strong{font-weight:500}
+
+  .btn-request{
+    display:block;width:100%;background:var(--navy);color:#fff;border:none;cursor:pointer;
+    border-radius:999px;padding:20px 40px;font-family:inherit;
+    font-size:13px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;
+    transition:background .25s,transform .25s;
+  }
+  .btn-request:hover{background:var(--bronze);transform:translateY(-2px)}
+  .fineprint{margin-top:18px;font-size:13.5px;color:var(--muted);text-align:center}
+
+  .done{display:none;text-align:center;padding:30px 10px}
+  .done.show{display:block}
+  .done h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:40px;font-weight:500;color:var(--navy);margin-bottom:16px}
+  .done h2 em{font-style:italic}
+  .done p{color:var(--muted);max-width:480px;margin:0 auto}
+  .done p + p{margin-top:14px}
+
+  footer{background:var(--navy-deep);color:#cfd6ea;padding:64px 0 40px}
+  .footer-grid{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap}
+  footer .brand .name{color:#fff}
+  footer .brand .sub{color:#8b94b5}
+  .footer-contact{font-size:15.5px;line-height:2}
+  .footer-contact a:hover{color:#fff}
+  .footer-nav{display:flex;flex-direction:column;gap:12px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase}
+  .footer-nav a:hover{color:#fff}
+  .footer-base{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:48px;padding-top:26px;
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    font-size:13px;color:#8b94b5;
+  }
+
+  @media (max-width:1020px){
+    .book-grid{grid-template-columns:1fr;gap:56px}
+    .intro .portrait img{height:440px}
+    .nav-links a:not(.btn-connect){display:none}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 22px}
+    .brand .name{font-size:24px}
+    .card{padding:36px 24px 34px}
+    .topics,.fields{grid-template-columns:1fr}
+    .days{grid-template-columns:repeat(4,1fr)}
+    .times{grid-template-columns:repeat(3,1fr)}
+    .topbar .socials{display:none}
+    .topbar .wrap{justify-content:center}
+    main{padding:56px 0 80px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="contact">
+      <a href="mailto:stacey.rechler@elliman.com">STACEY.RECHLER@ELLIMAN.COM</a><span class="sep">|</span><a href="tel:+19142731001">914.273.1001</a>
+    </div>
+    <div class="socials">
+      <a href="https://www.instagram.com/staceyrechlerteam/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <div class="name">The Stacey Rechler Team</div>
+      <div class="sub">At Douglas Elliman Real Estate</div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#start">Buy</a>
+      <a href="index.html#start">Sell</a>
+      <a href="index.html#expertise">Expertise</a>
+      <a href="index.html#about">About</a>
+      <a class="btn-connect" href="book.html">Let&rsquo;s Connect</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap book-grid">
+
+    <div class="intro">
+      <div class="portrait">
+        <img src="https://mrsandtheman.github.io/stacey-rechler/images/stacey.jpg" alt="Stacey Rechler">
+      </div>
+      <p class="eyebrow">Let&rsquo;s Connect</p>
+      <h1>Book a call with <em>Stacey</em></h1>
+      <p>Thirty minutes, no pitch. Bring the property, the portfolio, or the question you cannot shake, and leave with a clear next step.</p>
+      <p>Pick a topic, a day, and a time. Stacey or a member of her team will confirm your call by email.</p>
+      <div class="contact">
+        Prefer to reach out directly?<br>
+        <a href="mailto:stacey.rechler@elliman.com">stacey.rechler@elliman.com</a><br>
+        <a href="tel:+19142731001">914.273.1001</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <form id="bookForm" novalidate>
+        <div class="step">
+          <div class="step-label"><span class="n">1</span><h2>What is this about?</h2></div>
+          <div class="topics" id="topics">
+            <button type="button" class="topic" data-topic="house">
+              <span class="t">I&rsquo;m not sure what to do with the house</span>
+              <span class="d">Valuation, timing, and whether to sell at all.</span>
+            </button>
+            <button type="button" class="topic" data-topic="inherited">
+              <span class="t">I inherited property</span>
+              <span class="d">Family assets, a strip center, an office building.</span>
+            </button>
+            <button type="button" class="topic" data-topic="capital">
+              <span class="t">I have capital to put to work</span>
+              <span class="d">Investment acquisitions and dispositions.</span>
+            </button>
+            <button type="button" class="topic" data-topic="other">
+              <span class="t">Something else</span>
+              <span class="d">Buying, selling, or a question in between.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-label"><span class="n">2</span><h2>Pick a day</h2><span class="hint">Next two weeks, Monday to Saturday</span></div>
+          <div class="days" id="days"></div>
+        </div>
+
+        <div class="step">
+          <div class="step-label"><span class="n">3</span><h2>Pick a time</h2><span class="hint">Eastern Time, 30 minutes</span></div>
+          <div class="times" id="times"></div>
+        </div>
+
+        <div class="step">
+          <div class="step-label"><span class="n">4</span><h2>Your details</h2></div>
+          <div class="fields">
+            <div class="field" id="f-name">
+              <label for="name">Full name</label>
+              <input id="name" type="text" autocomplete="name" placeholder="Your name">
+              <span class="err">Please add your name.</span>
+            </div>
+            <div class="field" id="f-email">
+              <label for="email">Email</label>
+              <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+              <span class="err">Please add a valid email.</span>
+            </div>
+            <div class="field">
+              <label for="phone">Phone (optional)</label>
+              <input id="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you">
+            </div>
+            <div class="field">
+              <label for="property">Property or area (optional)</label>
+              <input id="property" type="text" placeholder="Address, town, or neighborhood">
+            </div>
+            <div class="field full">
+              <label for="notes">Anything Stacey should know? (optional)</label>
+              <textarea id="notes" placeholder="A sentence or two is plenty."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary" id="summary"></div>
+        <button type="submit" class="btn-request">Request This Time</button>
+        <p class="fineprint">Your request opens in your email app, addressed to Stacey. Nothing is booked until she confirms.</p>
+      </form>
+
+      <div class="done" id="done">
+        <p class="eyebrow">Almost There</p>
+        <h2>Your request is <em>ready to send</em></h2>
+        <p>Your email app should have opened with the call request addressed to Stacey. Press send there, and she or a member of her team will confirm your time by email.</p>
+        <p>No email app? Write to <a href="mailto:stacey.rechler@elliman.com" style="color:var(--navy);border-bottom:1px solid var(--bronze)">stacey.rechler@elliman.com</a> or call <a href="tel:+19142731001" style="color:var(--navy);border-bottom:1px solid var(--bronze)">914.273.1001</a>.</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a class="brand" href="index.html">
+        <div class="name">The Stacey Rechler Team</div>
+        <div class="sub">At Douglas Elliman Real Estate</div>
+      </a>
+      <div class="footer-contact">
+        <a href="mailto:stacey.rechler@elliman.com">stacey.rechler@elliman.com</a><br>
+        <a href="tel:+19142731001">914.273.1001</a><br>
+        Westchester &middot; Greenwich &middot; New York City
+      </div>
+      <nav class="footer-nav">
+        <a href="index.html#start">Buy</a>
+        <a href="index.html#start">Sell</a>
+        <a href="index.html#expertise">Expertise</a>
+        <a href="index.html#about">About</a>
+        <a href="book.html">Let&rsquo;s Connect</a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 The Stacey Rechler Team</span>
+      <span>Preview only.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var state = { topic: null, day: null, time: null };
+    var TOPICS = {
+      house: "I'm not sure what to do with the house",
+      inherited: "I inherited property",
+      capital: "I have capital to put to work",
+      other: "Something else"
+    };
+
+    var summary = document.getElementById("summary");
+    function fmtDay(d) {
+      return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    }
+    function refreshSummary() {
+      if (state.topic && state.day && state.time) {
+        summary.innerHTML = "You are requesting <strong>" + fmtDay(state.day) + " at " + state.time + " ET</strong> with Stacey Rechler.";
+        summary.classList.add("show");
+      } else {
+        summary.classList.remove("show");
+      }
+    }
+
+    // Topics
+    var topicBtns = document.querySelectorAll("#topics .topic");
+    function selectTopic(key) {
+      state.topic = key;
+      topicBtns.forEach(function (b) { b.classList.toggle("sel", b.dataset.topic === key); });
+      refreshSummary();
+    }
+    topicBtns.forEach(function (b) {
+      b.addEventListener("click", function () { selectTopic(b.dataset.topic); });
+    });
+    var param = new URLSearchParams(window.location.search).get("topic");
+    if (param && TOPICS[param]) selectTopic(param);
+
+    // Days: next 14 days, skip Sundays
+    var daysEl = document.getElementById("days");
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var added = 0, offset = 1;
+    while (added < 12 && offset < 21) {
+      var d = new Date(today.getTime() + offset * 86400000);
+      offset++;
+      if (d.getDay() === 0) continue; // Sunday
+      (function (date) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day";
+        btn.innerHTML = '<span class="wd">' + date.toLocaleDateString("en-US", { weekday: "short" }) + '</span>' +
+          '<span class="dn">' + date.getDate() + '</span>' +
+          '<span class="mo">' + date.toLocaleDateString("en-US", { month: "short" }) + '</span>';
+        btn.addEventListener("click", function () {
+          state.day = date;
+          daysEl.querySelectorAll(".day").forEach(function (b) { b.classList.remove("sel"); });
+          btn.classList.add("sel");
+          refreshSummary();
+        });
+        daysEl.appendChild(btn);
+      })(d);
+      added++;
+    }
+
+    // Times: 9 AM to 5 PM ET, hourly starts
+    var timesEl = document.getElementById("times");
+    ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"].forEach(function (t) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "time";
+      btn.textContent = t;
+      btn.addEventListener("click", function () {
+        state.time = t;
+        timesEl.querySelectorAll(".time").forEach(function (b) { b.classList.remove("sel"); });
+        btn.classList.add("sel");
+        refreshSummary();
+      });
+      timesEl.appendChild(btn);
+    });
+
+    // Submit: compose the request email
+    document.getElementById("bookForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var phone = document.getElementById("phone").value.trim();
+      var property = document.getElementById("property").value.trim();
+      var notes = document.getElementById("notes").value.trim();
+
+      var ok = true;
+      document.getElementById("f-name").classList.toggle("bad", !name);
+      if (!name) ok = false;
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      document.getElementById("f-email").classList.toggle("bad", !emailOk);
+      if (!emailOk) ok = false;
+      if (!state.topic || !state.day || !state.time) {
+        ok = false;
+        summary.innerHTML = "Please pick a <strong>topic, day, and time</strong> above, then request again.";
+        summary.classList.add("show");
+        summary.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      if (!ok) return;
+
+      var subject = "Call request: " + TOPICS[state.topic] + " (" + fmtDay(state.day) + ", " + state.time + " ET)";
+      var lines = [
+        "Hi Stacey,",
+        "",
+        "I would like to book a call.",
+        "",
+        "Topic: " + TOPICS[state.topic],
+        "Requested time: " + fmtDay(state.day) + " at " + state.time + " ET (30 minutes)",
+        "Name: " + name,
+        "Email: " + email
+      ];
+      if (phone) lines.push("Phone: " + phone);
+      if (property) lines.push("Property or area: " + property);
+      if (notes) lines.push("", "Notes: " + notes);
+      lines.push("", "Please confirm if this time works, or suggest another.", "", "Thank you,", name);
+
+      var href = "mailto:stacey.rechler@elliman.com?cc=team@goanomalous.com" +
+        "&subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+      window.location.href = href;
+
+      document.getElementById("bookForm").style.display = "none";
+      document.getElementById("done").classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  })();
+</script>
+</body>
+</html>
